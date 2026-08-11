@@ -46,13 +46,15 @@ it works offline once opened.
 
 ## Adding texts
 
-All texts live in [`texts.js`](texts.js) as one array. Append an object:
+Fourteen texts ship with the app: six Dutch (A2–C1), three English and five
+Turkish. All of them live in [`texts.js`](texts.js) as one array. Append an
+object:
 
 ```js
 {
   id: "nl-something",              // unique and permanent — it keys the saved position
   title: "Iets interessants",
-  lang: "nl",                      // "nl" | "en" | "other" — drives the filter chips
+  lang: "nl",                      // "nl" | "en" | "tr" | "other" — drives the filter chips
   level: "B1",                     // free-form badge
   tag: "One line shown under the title",
   body: `First paragraph.

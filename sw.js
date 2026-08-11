@@ -3,14 +3,14 @@
  * Bump CACHE whenever any shell file changes — the old cache is dropped on
  * activate, so a stale app.js can never outlive a release.
  */
-const CACHE = "fastreads-v1.0.0";
+const CACHE = "fastreads-v1.1.0";
 
 const SHELL = [
   "./",
   "./index.html",
   "./style.css",
-  "./app.js?v=1.0.0",
-  "./texts.js?v=1.0.0",
+  "./app.js?v=1.1.0",
+  "./texts.js?v=1.1.0",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",

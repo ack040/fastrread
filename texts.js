@@ -3,7 +3,7 @@
  * To add a text, append an object to TEXTS below:
  *   id     unique, stable string (used to remember reading position — never reuse)
  *   title  shown in the library
- *   lang   "nl" or "en" (drives the language filter and the speech voice)
+ *   lang   "nl", "en" or "tr" (drives the language filter chips)
  *   level  free-form badge, e.g. "A2", "B1", "B2", "Easy", "Medium"
  *   tag    one-line description shown under the title
  *   body   the text itself. Blank lines separate paragraphs.
@@ -177,6 +177,99 @@ Maar het water gaf niet op. In de nacht van 31 januari op 1 februari 1953 kwamen
 Het idee was eenvoudig en radicaal tegelijk. Door zeearmen af te sluiten werd de kustlijn korter, en een kortere kust betekende minder dijk om te bewaken. Bij de Oosterschelde ging dat bijna mis. Vissers en natuurbeschermers voerden jarenlang actie tegen een gesloten dam, omdat die het getij en daarmee het hele ecosysteem zou doden. Uiteindelijk koos het parlement voor de duurste oplossing: geen dam maar een stormvloedkering met tweeënzestig schuiven, die normaal openstaan en alleen bij hoogwater sluiten.
 
 Dat compromis kondigde de moderne aanpak aan. Waar Nederland eeuwenlang tegen het water vocht, wordt er nu ruimte voor gemaakt. In het programma Ruimte voor de Rivier werden dijken landinwaarts verlegd, uiterwaarden afgegraven en nevengeulen gegraven, zodat een hoge Rijn zich kan uitspreiden in plaats van zich op te stapelen. Het is een stille erkenning van iets wat elke waterbouwer weet: je kunt water sturen, maar tegenhouden lukt nooit voor altijd.`
+},
+
+/* ─────────────────────────────  Türkçe  ───────────────────────────── */
+
+{
+  id: "tr-kahve",
+  title: "Kahvenin uzun yolculuğu",
+  lang: "tr",
+  level: "Medium",
+  tag: "Yemen'den İstanbul'a, oradan bütün dünyaya",
+  body: `Bugün dünyada her gün yaklaşık iki milyar fincan kahve içiliyor. Bu kadar yaygın bir alışkanlığın başlangıcı ise oldukça dar bir coğrafyada, Yemen'in dağlık bölgelerinde saklı.
+
+Kahve bitkisi aslında Etiyopya kökenli. Anlatılan hikâyeye göre Kaldi adında bir çoban, keçilerinin belli bir çalının meyvesini yedikten sonra gece boyunca uyumadığını fark etmiş. Hikâyenin doğruluğu şüpheli, ama kahvenin Kızıldeniz'i geçip Yemen'e ulaştığı ve asıl orada bir içeceğe dönüştüğü kesin. On beşinci yüzyılda Yemen'deki tekkelerde, gece boyunca süren zikirlerde uyanık kalmak için kahve pişiriliyordu. İçeceğin adı da oradan geliyor: Arapça kahve kelimesi başlangıçta şarap anlamında kullanılıyordu, ve yeni içecek onun yerini aldığı için aynı adı devraldı.
+
+Kahve Yemen'den Mekke'ye, oradan Kahire ve Şam'a yayıldı. On altıncı yüzyılın ortasında İstanbul'a ulaştığında ise yalnızca bir içecek değil, bir mekân da beraberinde geldi. 1554'te Tahtakale'de açılan iki kahvehane, şehirde daha önce benzeri olmayan bir şeyi mümkün kıldı: insanların ibadet için ya da ticaret için değil, sadece oturup konuşmak için toplandığı bir yer.
+
+Bu yüzden kahvehaneler kısa sürede şüphe topladı. Devlet için asıl mesele kahvenin kendisi değil, orada ne konuşulduğuydu. On altıncı ve on yedinci yüzyıllarda kahvehaneler defalarca kapatıldı, yasaklar kondu, sonra sessizce gevşetildi. Hiçbiri işe yaramadı. Yasak ne kadar sıkı olursa olsun, kahvehane geri geliyordu.
+
+Avrupa'ya geçişi de benzer bir yol izledi. Venedik tüccarları içeceği on yedinci yüzyılın başında getirdi; Londra'da, Paris'te, Viyana'da açılan kahvehaneler yine aynı işlevi gördü. Londra'daki bazı kahvehanelerde tüccarlar gemi haberlerini takip ediyordu; bunlardan biri zamanla Lloyd's sigorta şirketine dönüştü. Bir başkası, hisse alım satımının yapıldığı yer olarak borsanın çekirdeğini oluşturdu.
+
+Yani kahvenin tarihi aslında bir içeceğin değil, insanların bir araya gelme biçiminin tarihi. Uyanık tutan bir bitki, uyanık kalmanın işe yaradığı bir dünya kurdu.`
+},
+
+{
+  id: "tr-erteleme",
+  title: "Neden erteleriz?",
+  lang: "tr",
+  level: "Medium",
+  tag: "Tembellikle ilgisi yok — asıl mesele duyguyla",
+  body: `Erteleme, çoğu insanın kendisiyle ilgili bildiği ama açıklayamadığı bir davranıştır. Yapılması gereken iş bellidir, süre bellidir, sonucun kötü olacağı da bellidir; yine de kalkıp başka bir şey yaparız. Bunu tembellikle açıklamak kolay, ama doğru değil. Tembel bir insan hiçbir şey yapmaz; erteleyen insan genellikle çok şey yapar, sadece yapması gerekeni yapmaz.
+
+Son yıllarda yapılan çalışmalar erteleme davranışını zaman yönetiminin değil, duygu düzenlemesinin bir sorunu olarak ele alıyor. Bir işe başlamadan önce o işin uyandırdığı duyguyu hissederiz: sıkıntı, belirsizlik, başarısız olma ihtimali, ya da sadece nereden başlayacağını bilememenin verdiği bulanıklık. Erteleme, o duygudan kaçmanın en hızlı yoludur. Kaçış işe de yarar; kişi işi bıraktığı anda gerçekten rahatlar. Sorun şu ki bu rahatlama, kaçınma davranışını ödüllendirir ve bir dahaki sefere kaçmak biraz daha kolay olur.
+
+İkinci etken zamanı algılama biçimimiz. İnsan zihni gelecekteki bir ödülü ya da cezayı bugünkünden çok daha küçük görür. Bir hafta sonraki teslim tarihi soyut bir bilgidir; bu akşamki rahatlık ise somuttur. Tarih yaklaştıkça denklem tersine döner, çünkü ceza artık yakındır. Son geceye kalan işlerin bir anda yapılabilmesinin sebebi budur; irade birdenbire güçlenmez, sadece iki seçenek arasındaki fark değişir.
+
+Bunun pratik sonucu şu: erteleme ile mücadele motivasyonla değil, düzenlemeyle olur. İşe başlamayı kolaylaştıran her şey işe yarar. Görevi utanç verici derecede küçük bir ilk adıma bölmek, çalışmaya başlama saatini önceden belirlemek, dikkat dağıtan şeyleri fiziksel olarak uzaklaştırmak, ilk oturumu kısa tutmak.
+
+Bir de affetmek var. Bir çalışmada, ilk sınav için ertelediklerinden dolayı kendilerini suçlamayı bırakan öğrencilerin bir sonraki sınava daha az erteleyerek hazırlandığı görüldü. Mantıklı geliyor: eğer masaya oturmak aynı zamanda kendine kızmak demekse, masa daha da itici bir yer hâline gelir.`
+},
+
+{
+  id: "tr-unutmak",
+  title: "Unutmanın faydası",
+  lang: "tr",
+  level: "Medium",
+  tag: "Hafıza bir depo değil — silmek de işin bir parçası",
+  body: `Hafızayı genellikle bir depo gibi düşünürüz: içine koyduğumuz şeyler orada durur, unutmak ise bir arıza, bir kayıptır. Bu benzetme rahatlatıcı ama yanlış. Unutmak hafızanın bozulması değil, çalışma biçiminin bir parçası.
+
+Bunu en iyi gösteren şey, unutamamanın nasıl bir şey olduğudur. Hipertimezi denen çok nadir bir durumda insanlar hayatlarının neredeyse her gününü ayrıntısıyla hatırlar. Kulağa bir üstünlük gibi geliyor, ama bu kişilerin anlattıkları çoğunlukla bunun tersini söyler: geçmiş sürekli araya girer, önemsiz ayrıntılar önemli olanlarla aynı canlılıkta geri gelir ve bir olayı geride bırakmak zorlaşır. Her şeyi hatırlamanın bedeli, seçememektir.
+
+Beynin yaptığı şey aslında sürekli bir eleme. Bir bilgiyi ne kadar sık kullanırsanız erişimi o kadar kolaylaşır; kullanmadıklarınız geri plana düşer. Bu, silinmek değil, bastırılmaktır. Yıllardır aklınıza gelmeyen bir ismin doğru ipucuyla aniden geri gelmesinin sebebi budur.
+
+Unutmanın ikinci faydası genelleme. Her olayı ayrı ayrı ve eksiksiz saklasaydık aralarındaki ortak örüntüyü göremezdik. Yüzlerce farklı köpeği tek tek hatırlamak yerine köpek kavramını taşıyoruz, çünkü ayrıntılar silinirken ortak olan kalıyor. Öğrenmek büyük ölçüde doğru şeyleri unutabilmektir.
+
+Bunun sınava çalışan biri için pratik bir sonucu var. Bir metni tekrar tekrar okumak tanıdıklık hissi yaratır ve bu his kolayca öğrenmeyle karıştırılır. Oysa hafızayı güçlendiren şey bilgiyi geri çağırmaya çalışmaktır: kitabı kapatmak, hatırlamaya uğraşmak, hatırlayamamak, sonra bakmak. Zor gelir, verimsiz hissettirir, ve tam da bu yüzden işe yarar. Zahmetsizce geri gelen bir bilgi, sistemin üzerinde çalışmasına gerek duymadığı bir bilgidir.`
+},
+
+{
+  id: "tr-harf-devrimi",
+  title: "Bir ülke alfabesini nasıl değiştirdi?",
+  lang: "tr",
+  level: "Long",
+  tag: "1928 Harf Devrimi ve bedeli",
+  body: `1 Kasım 1928'de Türkiye Büyük Millet Meclisi bir kanun kabul etti ve ülke, birkaç ay içinde okuma yazma biçimini tümüyle değiştirdi. Arap harfleri bırakıldı, Latin alfabesine dayanan yeni bir Türk alfabesi kabul edildi. Böyle bir kararın ne kadar büyük olduğunu anlamak için, bugün gördüğünüz her tabelanın, her gazetenin, her defterin bir gecede okunamaz hâle geldiğini düşünmek yeterli.
+
+Değişimin gerekçesi teknik bir sorundan geliyordu. Arap alfabesi Arapça için tasarlanmıştı ve Arapçada üç temel ünlü vardır. Türkçede ise sekiz ünlü var, üstelik bu ünlüler kelimenin anlamını doğrudan belirliyor. Aynı yazım, okuyanın tahminine göre birkaç farklı kelimeye karşılık gelebiliyordu. Deneyimli okurlar doğru kelimeyi bağlamdan çıkarıyordu, ama öğrenmesi zordu ve okuryazarlık oranı çok düşüktü.
+
+Hazırlık uzun sürmedi. 1928 yazında bir dil komisyonu kuruldu. Komisyon beş yıllık bir geçiş dönemi önerdi; Mustafa Kemal bunu fazla buldu ve süre önce birkaç aya, sonra pratikte birkaç haftaya indi. Kendisi de bir tebeşir ve kara tahtayla şehir şehir dolaştı, meydanlarda yeni harfleri anlattı. O döneme ait fotoğraflarda hep aynı sahne var: bir tahta, bir kalabalık, ve tahtadaki büyük harfler.
+
+Ocak 1929'da Millet Mektepleri açıldı. On altı ile kırk yaş arasındaki herkesin devam etmesi beklenen bu kurslarda birkaç yıl içinde milyonlarca kişi yeni alfabeyi öğrendi. Okuryazarlık oranı gerçekten de hızla yükseldi.
+
+Bedeli ise başka bir yerde ödendi. Yeni alfabeyle büyüyen kuşak, kendisinden önce yazılmış hiçbir şeyi doğrudan okuyamıyordu. Mezar taşları, aile mektupları, arşiv belgeleri, birkaç yüzyıllık edebiyat; hepsi uzman işi hâline geldi. Bir toplumun kendi geçmişiyle arasına giren bu mesafe, devrimin en çok tartışılan yanı olmaya devam ediyor.
+
+Bugün Türkiye'de yazı meselesi kapanmış görünüyor; kimse alfabeyi tartışmıyor. Ama tartışma zaten hiçbir zaman harflerle ilgili değildi. Bir toplumun neyi kolayca okuyabileceğine karar vermek, aynı zamanda neyi unutacağına da karar vermektir.`
+},
+
+{
+  id: "tr-son-vapur",
+  title: "Son vapur",
+  lang: "tr",
+  level: "Story",
+  tag: "Kısa hikâye — bir iskele, bir bekçi, bir kapanış kararı",
+  body: `Vapurun son seferi on bir buçuktaydı ve Nadir otuz iki yıldır o seferi kaçırmamıştı.
+
+İskelede çalışan biri için bu marifet sayılmazdı; zaten orada oturuyordu, iskelenin üstündeki iki odalı memur lojmanında. Ama Nadir'in derdi vapura binmek değildi. Son vapur kalktıktan sonra iskelenin ışıklarını söndürmek, kapıyı kilitlemek ve denize bakan tarafta bir sigara içmek onun işiydi. Kırk yıl önce babası da aynı işi yapmıştı; aynı iskelede, aynı saatte.
+
+Yaz akşamları son vapur kalabalık olurdu. Kışın bazen üç beş kişi binerdi, bazen kimse. Nadir yolcuları isimlerinden değil alışkanlıklarından tanırdı: hep en arkaya oturan kadın, güverteye çıkıp hava ne olursa olsun içeri girmeyen adam, her cuma aynı naylon poşetle gelen çocuk. Yıllar içinde çocuk büyüdü, poşet çantaya döndü, sonra bir gün gelmemeye başladı.
+
+Kapanma kararı iki satırdı. Yolcu sayısındaki düşüş nedeniyle iskelenin hizmete kapatılacağı, ilgili personelin başka bir birime nakledileceği yazıyordu. Tarih de verilmişti: otuz bir Aralık.
+
+O akşam hava sertti, poyraz vardı. Nadir iskeleyi her zamanki gibi süpürdü, camları sildi, saatin altındaki tahtayı düzeltti. On bir buçukta vapur geldi, üç kişi indi, kimse binmedi. Kaptan kornaya bastı ve elini kaldırdı; Nadir de kaldırdı. Vapur döndü, ışıkları küçüldü ve karşı kıyının ışıklarına karıştı.
+
+Sonra Nadir içeri girdi, ışıkları söndürdü, kapıyı kilitledi ve denize bakan tarafta bir sigara içti. Yapacak başka bir iş yoktu. Ama otuz iki yıldır yaptığı şey buydu, ve o akşam da yaptı. Sabaha karşı bir ara, kimsenin görmediği bir saatte, iskelenin tahtaları her zamanki gibi gıcırdadı.`
 }
 
 ];
