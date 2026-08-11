@@ -11,7 +11,7 @@
  * schedule survives a change of wpm mid-sentence without recomputing.
  */
 
-const VERSION = "1.0.0";
+const VERSION = "1.1.0";
 const $ = (id) => document.getElementById(id);
 
 /* ─────────────────────────  storage  ───────────────────────── */
@@ -90,6 +90,10 @@ const ABBR = new Set([
   "z.o.z.", "e.d.", "incl.", "excl.", "st.", "vs.", "i.e.", "e.g.", "no.", "fig.",
   "approx.", "mrs.", "jan.", "feb.", "mrt.", "apr.", "jun.", "jul.", "aug.",
   "sep.", "sept.", "okt.", "oct.", "nov.", "dec.",
+  // Turkish. Nothing here may contain I or İ: JavaScript's toLowerCase is
+  // locale-blind and would not fold them the way Turkish does.
+  "vb.", "vd.", "bkz.", "örn.", "sf.", "yy.", "m.ö.", "m.s.", "sn.", "doç.",
+  "yak.", "age.", "bkz.", "yrd.", "böl.",
 ]);
 
 const CLOSERS = '["\'»”’)\\]]*';
@@ -179,7 +183,8 @@ function allTexts() {
 }
 const findText = (id) => allTexts().find((t) => t.id === id);
 
-const LANG_NAME = { nl: "Nederlands", en: "English", other: "Text" };
+const LANG_NAME = { nl: "Nederlands", en: "English", tr: "Türkçe", other: "Text" };
+const LANG_ORDER = ["nl", "en", "tr", "other"];
 
 function estMinutes(words) {
   const m = words / S.wpm;
@@ -294,7 +299,7 @@ function buildFilters() {
   host.innerHTML = "";
   const langs = new Set(allTexts().map((t) => t.lang));
   const opts = [{ id: "all", label: "All texts" }];
-  ["nl", "en", "other"].forEach((l) => {
+  LANG_ORDER.forEach((l) => {
     if (langs.has(l)) opts.push({ id: l, label: LANG_NAME[l] });
   });
   if (customTexts.length) opts.push({ id: "mine", label: "My texts" });
@@ -490,7 +495,10 @@ function openText(id) {
   $("reader-title").textContent = t.title;
   $("stage-hint").textContent = R.i > 0 ? "Tap to continue" : "Tap to start";
   $("stage-hint").classList.remove("gone");
-  show("reader");          // the row has to be on screen before it can be measured
+  // Replacing when already reading keeps one reader entry in the history, so
+  // "back" always returns to the library rather than to the previous text.
+  show("reader", current === "reader" ? "replace" : "push");
+  // The row has to be on screen before its width can be measured.
   renderChunk();
   renderProgress();
 }
