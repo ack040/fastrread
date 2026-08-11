@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#141c33">
+  <meta name="description" content="Fast Reads — read long texts one word at a time, at a speed you choose.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Fast Reads">
+  <title>Fast Reads</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ══════════════  Library  ══════════════ -->
+  <main id="screen-library" class="screen active">
+    <header class="hero">
+      <div class="mark" aria-hidden="true">
+        <span class="mark-dim"></span>
+        <span class="mark-word"><i></i></span>
+        <span class="mark-dim mark-dim-2"></span>
+      </div>
+      <h1 tabindex="-1" data-focus>Fast Reads</h1>
+      <p class="subtitle">One word at a time, at your speed</p>
+    </header>
+
+    <section class="speed-card">
+      <div class="speed-head">
+        <span class="speed-label">Reading speed</span>
+        <span class="speed-value"><strong id="lib-wpm">300</strong> wpm</span>
+      </div>
+      <input type="range" id="lib-speed" class="speed-slider" min="100" max="1000" step="25"
+             value="300" aria-label="Reading speed in words per minute">
+      <div class="speed-presets" id="speed-presets"></div>
+    </section>
+
+    <div class="filters" id="filters" role="tablist" aria-label="Filter texts by language"></div>
+
+    <section class="text-list" id="text-list"></section>
+
+    <button class="btn btn-ghost" id="btn-add-text">✍️ Paste your own text</button>
+    <button class="btn btn-ghost" id="btn-settings">⚙️ Settings</button>
+
+    <section class="studio-credit">
+      <svg class="studio-logo" viewBox="0 0 974 390" role="img" aria-label="RockStonePebble Studios logo">
+        <ellipse cx="228" cy="192" rx="228" ry="184" fill="#242424"/>
+        <ellipse cx="592" cy="222" rx="163" ry="138" fill="#9b9b9b"/>
+        <ellipse cx="822" cy="268" rx="102" ry="88" fill="#c2a879"/>
+      </svg>
+      <p class="studio-name">RockStonePebble Studios</p>
+    </section>
+
+    <p class="foot-note" id="lib-foot"></p>
+  </main>
+
+  <!-- ══════════════  Reader  ══════════════ -->
+  <main id="screen-reader" class="screen screen-reader">
+    <header class="reader-top">
+      <button class="icon-btn" id="btn-reader-back" aria-label="Back to library">✕</button>
+      <div class="reader-meta">
+        <p class="reader-title" id="reader-title" tabindex="-1" data-focus></p>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <p class="reader-sub"><span id="reader-pos"></span><span id="reader-left"></span></p>
+      </div>
+      <button class="icon-btn" id="btn-fulltext" aria-label="Show the full text">☰</button>
+    </header>
+
+    <section class="stage" id="stage">
+      <div class="stage-rule stage-rule-top"></div>
+      <div class="word-row" id="word-row" aria-hidden="true">
+        <span class="w-pre" id="w-pre"></span><span class="w-orp" id="w-orp"></span><span class="w-post" id="w-post"></span>
+      </div>
+      <div class="stage-rule stage-rule-bottom"></div>
+      <p class="stage-hint" id="stage-hint">Tap to start</p>
+    </section>
+
+    <p class="context-line" id="context-line" aria-hidden="true"></p>
+
+    <section class="transport">
+      <button class="icon-btn t-btn" id="btn-prev-sent" aria-label="Previous sentence">⏮</button>
+      <button class="icon-btn t-btn" id="btn-prev-word" aria-label="Step back">◀</button>
+      <button class="play-btn" id="btn-play" aria-label="Play"><span id="play-icon">▶</span></button>
+      <button class="icon-btn t-btn" id="btn-next-word" aria-label="Step forward">▶</button>
+      <button class="icon-btn t-btn" id="btn-next-sent" aria-label="Next sentence">⏭</button>
+    </section>
+
+    <section class="speed-card speed-card-slim">
+      <div class="speed-head">
+        <button class="step-btn" id="btn-slower" aria-label="Slower">−</button>
+        <span class="speed-value"><strong id="read-wpm">300</strong> wpm</span>
+        <button class="step-btn" id="btn-faster" aria-label="Faster">+</button>
+      </div>
+      <input type="range" id="read-speed" class="speed-slider" min="100" max="1000" step="25"
+             value="300" aria-label="Reading speed in words per minute">
+    </section>
+
+    <p class="kbd-hint">Space play/pause · ←→ step · ⇧←→ sentence · ↑↓ speed</p>
+  </main>
+
+  <!-- ══════════════  Finished  ══════════════ -->
+  <main id="screen-done" class="screen">
+    <section class="done-card">
+      <p class="done-emoji">🏁</p>
+      <h2 id="done-title" tabindex="-1" data-focus>Finished</h2>
+      <p class="done-text" id="done-text"></p>
+      <div class="stat-row" id="done-stats"></div>
+      <p class="done-compare" id="done-compare"></p>
+    </section>
+    <div class="done-actions">
+      <button class="btn btn-primary" id="btn-done-again">Read it again</button>
+      <button class="btn btn-ghost" id="btn-done-text">📖 Read as normal text</button>
+      <button class="btn btn-ghost" id="btn-done-home">← Library</button>
+    </div>
+  </main>
+
+  <!-- ══════════════  Full text  ══════════════ -->
+  <main id="screen-fulltext" class="screen">
+    <header class="sub-top">
+      <button class="icon-btn" id="btn-fulltext-back" aria-label="Back">←</button>
+      <h2 id="fulltext-title" tabindex="-1" data-focus></h2>
+    </header>
+    <p class="hint-line">Tap any word to start reading from there.</p>
+    <article class="fulltext" id="fulltext-body"></article>
+  </main>
+
+  <!-- ══════════════  Add your own text  ══════════════ -->
+  <main id="screen-add" class="screen">
+    <header class="sub-top">
+      <button class="icon-btn" id="btn-add-back" aria-label="Back">←</button>
+      <h2 tabindex="-1" data-focus>✍️ Your own text</h2>
+    </header>
+
+    <label class="field-label" for="add-title">Title</label>
+    <input id="add-title" class="field-input" type="text" maxlength="80" placeholder="e.g. Article about the weather">
+
+    <label class="field-label" for="add-lang">Language</label>
+    <select id="add-lang" class="field-input">
+      <option value="nl">Nederlands</option>
+      <option value="en">English</option>
+      <option value="other">Other</option>
+    </select>
+
+    <label class="field-label" for="add-body">Text</label>
+    <textarea id="add-body" class="field-input field-area" rows="12"
+              placeholder="Paste anything here — an article, a chapter, an email. Leave a blank line between paragraphs."></textarea>
+    <p class="hint-line" id="add-count">0 words</p>
+
+    <button class="btn btn-primary" id="btn-add-save" disabled>Save to library</button>
+  </main>
+
+  <!-- ══════════════  Settings  ══════════════ -->
+  <main id="screen-settings" class="screen">
+    <header class="sub-top">
+      <button class="icon-btn" id="btn-settings-back" aria-label="Back">←</button>
+      <h2 tabindex="-1" data-focus>⚙️ Settings</h2>
+    </header>
+
+    <div class="opt-group">
+      <p class="opt-group-title">Reading</p>
+
+      <div class="opt-row">
+        <span class="opt-text">
+          <span class="opt-title">Words per flash</span>
+          <span class="opt-desc">More words at once reads faster but is harder to follow.</span>
+        </span>
+        <div class="seg" id="opt-chunk" role="group" aria-label="Words per flash"></div>
+      </div>
+
+      <label class="opt-row">
+        <span class="opt-text">
+          <span class="opt-title">Highlight the pivot letter</span>
+          <span class="opt-desc">Colours the letter your eye lands on and keeps it in the same spot.</span>
+        </span>
+        <input type="checkbox" id="opt-pivot" class="switch">
+      </label>
+
+      <label class="opt-row">
+        <span class="opt-text">
+          <span class="opt-title">Pause at punctuation</span>
+          <span class="opt-desc">Holds a little longer on commas, full stops and paragraph endings.</span>
+        </span>
+        <input type="checkbox" id="opt-punct" class="switch">
+      </label>
+
+      <label class="opt-row">
+        <span class="opt-text">
+          <span class="opt-title">Ease in</span>
+          <span class="opt-desc">Starts a few words slowly after every play, then comes up to speed.</span>
+        </span>
+        <input type="checkbox" id="opt-ease" class="switch">
+      </label>
+
+      <div class="opt-row">
+        <span class="opt-text">
+          <span class="opt-title">Sentence under the word</span>
+          <span class="opt-desc">Shows where you are in the sentence.</span>
+        </span>
+        <div class="seg" id="opt-context" role="group" aria-label="Sentence under the word"></div>
+      </div>
+    </div>
+
+    <div class="opt-group">
+      <p class="opt-group-title">Display</p>
+
+      <div class="opt-row">
+        <span class="opt-text"><span class="opt-title">Text size</span></span>
+        <div class="seg" id="opt-size" role="group" aria-label="Text size"></div>
+      </div>
+
+      <div class="opt-row">
+        <span class="opt-text"><span class="opt-title">Typeface</span></span>
+        <div class="seg" id="opt-font" role="group" aria-label="Typeface"></div>
+      </div>
+
+      <div class="opt-row">
+        <span class="opt-text"><span class="opt-title">Theme</span></span>
+        <div class="seg" id="opt-theme" role="group" aria-label="Theme"></div>
+      </div>
+    </div>
+
+    <div class="opt-group">
+      <p class="opt-group-title">Data</p>
+      <button class="btn btn-ghost btn-danger" id="btn-reset-progress">Clear reading positions</button>
+      <p class="hint-line">Your own pasted texts are kept — only the “where you left off” marks are cleared.</p>
+    </div>
+
+    <p class="foot-note" id="settings-version"></p>
+  </main>
+
+  <div id="sr-status" class="sr-only" aria-live="polite"></div>
+  <div class="snackbar gone" id="snackbar" role="status">
+    <span id="snackbar-msg"></span>
+    <button type="button" id="snackbar-action" class="gone">Undo</button>
+  </div>
+
+  <script src="texts.js?v=1.0.0"></script>
+  <script src="app.js?v=1.0.0"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("sw.js"));
+    }
+  </script>
+</body>
+</html>
